@@ -1,7 +1,7 @@
 [versions]
-androidGradlePlugin = "9.1.0"
-androidxTestRunner  = "1.6.2"
-androidxTestExtJunit = "1.2.1"
+androidGradlePlugin = "9.5.3"
+androidxTestRunner  = "1.7.0"
+androidxTestExtJunit = "1.3.0"
 xrProjected         = "1.0.0-alpha06"
 coroutines          = "1.8.1"
 
