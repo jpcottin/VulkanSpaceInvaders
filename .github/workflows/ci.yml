@@ -31,7 +31,7 @@ jobs:
             "ndk;29.0.14206865" 2>&1 | tail -3
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: bash .github/scripts/gradle-retry.sh assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
@@ -68,6 +68,13 @@ jobs:
           set -o pipefail  # a failed sdkmanager must fail the step, not tail
           echo "y" | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager \
             "ndk;29.0.14206865" 2>&1 | tail -3
+
+      # The native tests are built before the emulator boots: a dependency
+      # download that fails (Maven Central answering 429, a dropped
+      # connection) is retried by gradle-retry.sh instead of failing the leg
+      # after the boot; runNativeTests then finds the binary up to date.
+      - name: Build the native tests
+        run: bash .github/scripts/gradle-retry.sh externalNativeBuildDebug --no-daemon
 
       - name: Enable KVM for hardware-accelerated emulator
         run: |
@@ -228,6 +235,12 @@ jobs:
           set -o pipefail  # a failed sdkmanager must fail the step, not tail
           echo "y" | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager \
             "ndk;29.0.14206865" 2>&1 | tail -3
+
+      # The APKs are built before the emulator boots: a dependency download
+      # that fails is retried by gradle-retry.sh instead of failing the leg
+      # after the boot; connectedAndroidTest then finds them up to date.
+      - name: Build the app and test APKs
+        run: bash .github/scripts/gradle-retry.sh assembleDebug assembleDebugAndroidTest --no-daemon
 
       - name: Enable KVM for hardware-accelerated emulator
         run: |
@@ -622,7 +635,7 @@ jobs:
             "ndk;29.0.14206865" 2>&1 | tail -3
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: bash .github/scripts/gradle-retry.sh assembleDebug --no-daemon
 
       # The runner image ships an outdated avdmanager that writes target=android-0
       # for minor-versioned packages (android-37.x); the emulator clamps that to
@@ -890,7 +903,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: bash .github/scripts/gradle-retry.sh assembleDebug --no-daemon
 
       - name: Install Android CLI
         run: |
