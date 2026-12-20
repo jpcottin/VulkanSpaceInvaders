@@ -115,8 +115,12 @@ runs:
         echo "SYSIMG-INSTALL seconds=$(( $(date +%s) - T0 ))"
         IMGDIR="$SDK/system-images/android-${{ inputs.api-level }}/${{ inputs.target }}/${{ inputs.abi }}"
         du -sh "$IMGDIR" 2>/dev/null | sed 's/^/SYSIMG-SIZE /' || true
-        # Key the cache on the revision that actually ended up on disk.
-        REV="$(sed -n 's/^Pkg\.Revision=//p' "$IMGDIR/source.properties" 2>/dev/null | head -1 | tr -d ' \r')"
+        # Key the cache on the revision that actually ended up on disk. That is
+        # the one in package.xml: some images ship a stale source.properties
+        # (37.0 rev 8 says 7), which made the cache key name the old revision,
+        # so the new image was never saved and was downloaded on every run.
+        REV="$(tr -d ' \t\r\n' 2>/dev/null < "$IMGDIR/package.xml" | grep -oE '<revision><major>[0-9]+</major>' | head -1 | grep -oE '[0-9]+' | head -1)"
+        [ -n "$REV" ] || REV="$(sed -n 's/^Pkg\.Revision=//p' "$IMGDIR/source.properties" 2>/dev/null | head -1 | tr -d ' \r')"
         [ -n "$REV" ] || REV=unknown
         echo "SYSIMG-REVISION $REV"
         echo "revision=$REV" >> "$GITHUB_OUTPUT"
