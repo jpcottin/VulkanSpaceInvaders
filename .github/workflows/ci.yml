@@ -22,7 +22,20 @@ jobs:
         with:
           java-version: '17'
           distribution: temurin
-          cache: gradle
+
+      # setup-java's Gradle cache has no fallback: a change to any build file
+      # made a new key and a cold start, with every plugin and dependency
+      # downloaded again (a plugin portal or Maven Central outage then failed
+      # the build). Restoring the newest cache of an earlier key keeps the
+      # downloads to what changed.
+      - name: Restore the Gradle caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Install NDK 29
         run: |
@@ -61,7 +74,15 @@ jobs:
         with:
           java-version: '17'
           distribution: temurin
-          cache: gradle
+
+      - name: Restore the Gradle caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Install NDK 29
         run: |
@@ -228,7 +249,15 @@ jobs:
         with:
           java-version: '17'
           distribution: temurin
-          cache: gradle
+
+      - name: Restore the Gradle caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Install NDK 29
         run: |
@@ -332,7 +361,15 @@ jobs:
         with:
           java-version: '17'
           distribution: temurin
-          cache: gradle
+
+      - name: Restore the Gradle caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Install NDK 29
         run: |
@@ -506,7 +543,15 @@ jobs:
         with:
           java-version: '17'
           distribution: temurin
-          cache: gradle
+
+      - name: Restore the Gradle caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Install NDK 29
         run: |
@@ -626,7 +671,15 @@ jobs:
         with:
           java-version: '17'
           distribution: temurin
-          cache: gradle
+
+      - name: Restore the Gradle caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Install NDK 29
         run: |
@@ -888,7 +941,15 @@ jobs:
         with:
           java-version: '17'
           distribution: temurin
-          cache: gradle
+
+      - name: Restore the Gradle caches
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Install NDK 29
         run: |
