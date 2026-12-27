@@ -268,8 +268,10 @@ jobs:
       # The APKs are built before the emulator boots: a dependency download
       # that fails is retried by gradle-retry.sh instead of failing the leg
       # after the boot; connectedAndroidTest then finds them up to date.
+      # The Unified Test Platform that connectedAndroidTest loads is downloaded
+      # here too (resolveTestPlatformDependencies).
       - name: Build the app and test APKs
-        run: bash .github/scripts/gradle-retry.sh assembleDebug assembleDebugAndroidTest --no-daemon
+        run: bash .github/scripts/gradle-retry.sh assembleDebug assembleDebugAndroidTest resolveTestPlatformDependencies --no-daemon
 
       - name: Enable KVM for hardware-accelerated emulator
         run: |
